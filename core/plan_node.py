@@ -295,15 +295,17 @@ class PlanNode:
 
         return 0  # 这个分支理论上不会走到
 
-    def compute_parallel_dop_predictions(self):
+    def compute_parallel_dop_predictions(self, prediction_dops=None):
         """ 计算所有 dop 的预测执行时间(累加子节点的执行时间) """
         # 先递归计算所有子节点的预测执行时间
+        if prediction_dops is None:
+            prediction_dops = dop_sets
         for child in self.child_plans:
-            child.compute_parallel_dop_predictions()
+            child.compute_parallel_dop_predictions(prediction_dops)
 
         # 如果当前节点支持并行且已经得到预测参数,则计算当前节点自身的预测执行时间
         if self.is_parallel and self.pred_params is not None:
-            for dop in dop_sets:
+            for dop in prediction_dops:
                 pred_exec = (self.pred_params[1] / (dop ** self.pred_params[0])
                             + self.pred_params[2] * (dop ** self.pred_params[3])
                             + self.pred_params[4])
@@ -314,7 +316,7 @@ class PlanNode:
                     self.exec_time_map[dop] =  self.true_dop_exec_map[dop]        
                     self.matched_dops.add(dop)    
         else:
-            for dop in dop_sets:
+            for dop in prediction_dops:
                 self.pred_dop_exec_map[dop] = self.pred_execution_time
                 self.true_dop_exec_map[dop] = self.execution_time
                 self.exec_time_map[dop] =  self.execution_time   

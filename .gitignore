@@ -33,6 +33,7 @@ vendor/
 *.npz
 *.parquet
 *.csv
+!/examples/tpch-q5-plan.csv
 *.jsonl
 *.tbl
 *.dat
@@ -65,6 +66,7 @@ nohup.out
 /tmp.py
 /log
 /AGENTS.md
+/docs/
 
 # Keep UI source models, not trained weights
 !ui/backend/models/

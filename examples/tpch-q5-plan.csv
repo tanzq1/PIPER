@@ -1,0 +1,23 @@
+query_id;plan_id;child_plan;operator_type;query_dop;dop;estimate_rows;width;up_dop;down_dop;estimate_costs;table_names;index_names;filter;join_names;jointype;agg_col;agg_width;hash_width;predicate_cost
+900051;0;1;Row Adapter;64;1;25.0;80.0;0;0;0.0;none;;;;none;0;0;0;0
+900051;1;2;Vector Sort;64;1;25.0;80.0;0;0;0.05999999993946403;none;;;;none;1;0;0;0
+900051;2;3;Vector Streaming LOCAL GATHER;64;1;25.0;80.0;1;64;0.3299999999580905;none;;;;none;0;0;0;0
+900051;3;4;Vector Sonic Hash Aggregate;64;64;25.0;80.0;0;0;0.010000000009313226;none;;;;none;1;0;0;0
+900051;4;5;Vector Streaming LOCAL REDISTRIBUTE;64;64;25.0;80.0;64;64;1.4799999999813735;none;;;;none;0;0;0;0
+900051;5;6;Vector Sonic Hash Aggregate;64;64;25.0;80.0;0;0;0.0;none;;;;none;1;32.0;0;0
+900051;6;7,16;Vector Sonic Hash Join;64;64;4991309.0;48.0;0;0;473249.76;none;;;((lineitem.l_orderkey = orders.o_orderkey) AND (supplier.s_nationkey = customer.c_nationkey));Inner;0;0;0;0
+900051;7;8;Vector Streaming LOCAL REDISTRIBUTE;64;64;116132697.0;60.0;64;64;458860.57000000007;none;;;;none;0;0;0;0
+900051;8;9,10;Vector Sonic Hash Join;64;64;116132697.0;60.0;0;0;285852.06000000006;none;;;(lineitem.l_suppkey = supplier.s_suppkey);Inner;0;0;0;0
+900051;9;;CStore Scan;64;64;600037902.0;30.0;0;0;232547.86;lineitem;;;;none;0;0;0;0
+900051;10;11;Vector Streaming BROADCAST;64;64;12800000.0;38.0;64;1;351384.75;none;;;;none;0;0;0;0
+900051;11;12,13;Vector Sonic Hash Join;64;1;200000.0;38.0;0;0;24322.25;none;;;(supplier.s_nationkey = nation.n_nationkey);Inner;0;0;0;0
+900051;12;;CStore Scan;64;1;1000000.0;8.0;0;0;19666.0;supplier;;;;none;0;0;0;0
+900051;13;14,15;Vector Sonic Hash Join;64;1;5.0;30.0;0;0;25.14;none;;;(nation.n_regionkey = region.r_regionkey);Inner;0;0;0;0
+900051;14;;CStore Scan;64;1;25.0;34.0;0;0;25.02;nation;;;;none;0;0;0;0
+900051;15;;CStore Scan;64;1;1.0;4.0;0;0;5.02;region;;(r_name = 'AFRICA'::bpchar);;none;0;0;0;0
+900051;16;17;Vector Streaming LOCAL REDISTRIBUTE;64;64;21876428.0;8.0;64;64;280653.39999999997;none;;;;none;0;0;0;0
+900051;17;18,20;Vector Sonic Hash Join;64;64;21876428.0;8.0;0;0;196930.62;none;;;(orders.o_custkey = customer.c_custkey);Inner;0;0;0;0
+900051;18;19;Vector Streaming LOCAL REDISTRIBUTE;64;64;21876428.0;8.0;64;64;192230.6;none;;;;none;0;0;0;0
+900051;19;;CStore Scan;64;64;21876428.0;8.0;0;0;108507.81;orders;;((o_orderdate >= '1997-01-01'::date) AND (o_orderdate < '1998-01-01 00:00:00'::timestamp without time zone));;none;0;0;0;0
+900051;20;21;Vector Streaming LOCAL REDISTRIBUTE;64;64;15000000.0;8.0;64;64;145134.77;none;;;;none;0;0;0;0
+900051;21;;CStore Scan;64;64;15000000.0;8.0;0;0;67925.78;customer;;;;none;0;0;0;0

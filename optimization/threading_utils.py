@@ -244,7 +244,7 @@ def collect_all_nodes_by_plan_id(base_nodes):
         stack.extend(node.child_plans)
     return all_nodes
 
-def update_thread_blocks(base_nodes):
+def update_thread_blocks(base_nodes, prediction_dops=None):
     """划分线程块并聚合指标 (核心函数，直接搬运 dop_utils 逻辑)"""
     root_nodes = get_root_nodes(base_nodes)
     current_offset = 0
@@ -264,7 +264,7 @@ def update_thread_blocks(base_nodes):
 
     # 计算并行预测 (原始逻辑)
     for root in root_nodes:
-         root.compute_parallel_dop_predictions()
+         root.compute_parallel_dop_predictions(prediction_dops)
 
     # 计算线程时间指标 (原始逻辑)
     calculate_query_execution_time(thread_blocks)

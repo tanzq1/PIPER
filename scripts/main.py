@@ -734,4 +734,8 @@ def run_mci_optimization(dataset: str, config_file: str) -> bool:
 
 
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) == 1:
+        main()
+    else:
+        from scripts.dependency_guided import run
+        run()
